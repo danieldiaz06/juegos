@@ -1,0 +1,111 @@
+<p align="center"><img src="assets/icono.png" width="112" alt="Icono de Juegos"></p>
+
+<h1 align="center">Juegos</h1>
+
+<p align="center">Todos los juegos del PC en una biblioteca: Epic, Steam, GOG, sueltos y PS4.</p>
+
+<p align="center"><a href="README.en.md">Read in English</a></p>
+
+![Juegos](docs/screenshots/games.png)
+
+Tu biblioteca de juegos en una ventana, con el mismo estilo oscuro que el resto de mis apps: todos los juegos del PC juntos, con sus portadas, para abrirlos desde un solo sitio.
+
+## Instalar
+
+Ejecuta `JuegosSetup.exe` (no pide permisos de administrador). Instala la app en `%LOCALAPPDATA%\Programs\Juegos` y la añade al menú Inicio (y, si quieres, al escritorio). `Juegos.exe` también funciona suelto.
+
+## Qué juegos encuentra
+
+| De dónde | Cómo | Cómo se abren |
+|---|---|---|
+| **Epic Games** | La lista de instalados del lanzador nuevo (`%LOCALAPPDATA%\com.epicgames.eglv2`) y del antiguo | Con Epic, como desde su biblioteca (hace falta para iniciar sesión) |
+| **Steam** | Las bibliotecas de `libraryfolders.vdf` | Con Steam |
+| **GOG** | El registro de GOG | Su ejecutable |
+| **Juegos instalados por su cuenta** (sin tienda) | Los programas instalados que son juegos (instaladores sin editor, o con archivos de motor de juego: Unity, Unreal, Bink, steam_api…) y cada carpeta dentro de `Games` o `Juegos` en cualquier disco | Su ejecutable principal (el más grande y con nombre parecido al del juego) |
+| **Juegos con su propio lanzador** | Su acceso directo del menú Inicio o del escritorio: Roblox, Minecraft (Minecraft Launcher, Prism y otros lanzadores), Lunar Client, Badlion, League of Legends, VALORANT, Genshin Impact | Con ese acceso directo, así sigue funcionando cuando el lanzador se actualiza |
+| **PS4** | Cada carpeta con `sce_sys\param.sfo` y `eboot.bin` dentro de `PS4` en cualquier disco | Con el emulador shadPS4 (la primera vez pregunta dónde está) |
+| **A mano** | *Añadir juego* o arrastrando un `.exe` o acceso directo a la ventana | Lo que añadiste |
+
+Más carpetas de juegos o de PS4: *Ajustes → Carpetas de juegos / Carpetas de PS4*.
+
+## Portadas
+
+- Epic y Steam: las que ya tiene guardadas su lanzador (si la copia que guarda es pequeña y se vería borrosa, se descarga la grande de su tienda).
+- Juegos instalados por su cuenta y juegos añadidos: se busca el nombre en la tienda de Steam; si no está (Forza Motorsport 7, por ejemplo), en la Microsoft Store, que tiene la portada de los juegos de Xbox y PC. Una secuela no vale por el original: «Forza Motorsport 7» no coge «Forza Motorsport».
+- PS4: la portada de la Microsoft Store si el juego también salió en Xbox (UFC 4); si no, el icono cuadrado y la imagen de fondo del propio juego.
+- Roblox, Minecraft, League of Legends, VALORANT y Genshin Impact: su portada de la Microsoft Store.
+- Si no se encuentra nada, sale el icono del juego sobre un color.
+- Clic derecho → *Portada* para elegir una imagen tuya o volver a buscarla (útil tras cambiar el nombre).
+
+Se guardan en `%LOCALAPPDATA%\Juegos\portadas`. Solo se envía a internet el nombre del juego, a la tienda de Steam y a la Microsoft Store. *Ajustes → Buscar portadas en internet* lo desactiva.
+
+## Modo consola
+
+![Modo consola](docs/screenshots/console.png)
+
+La biblioteca a pantalla completa, para usarla desde el sofá con mando, teclado o ratón. La app se abre como la
+dejaste: **F11** cambia entre consola y escritorio.
+
+| | Mando Xbox | PlayStation | Teclado |
+|---|---|---|---|
+| Moverse | cruceta o stick izquierdo | igual | flechas |
+| Jugar / elegir | A | ✕ | Intro |
+| Volver | B | ○ | Esc |
+| Rendimiento | X | □ | F3 |
+| Favorito | Y | △ | F4 |
+| Cambiar de sección | LB / RB | L1 / R1 | Tab, Re Pág / Av Pág |
+| Opciones del juego | Menú | Options | F2 |
+| Menú (ordenar, suspender, apagar…) | Vista | Share | F1 |
+
+- Los botones que salen abajo son los de lo último que hayas tocado: mando de Xbox, de PlayStation o teclado.
+  Con DS4Windows salen los de PlayStation, aunque los juegos vean un mando de Xbox.
+- Con el teclado, escribe en cualquier sitio para buscar.
+- Al cerrar un juego, Juegos vuelve a ponerse delante, aunque no lo hayas abierto desde aquí. Tiene que estar abierta (minimizada vale).
+- *Menú → Abrir al encender el equipo* la arranca con Windows.
+- Añadir juegos, carpetas y portadas se hace en el modo escritorio.
+
+**Rendimiento.** Si está instalado [Monitor](https://github.com/danieldiaz06/monitor), la consola lo abre en segundo
+plano, enseña las temperaturas y el uso, y deja elegir qué datos salen sobre el juego, dónde y con qué tamaño.
+
+## Uso en el escritorio
+
+- **Clic** en una portada: se ve arriba en grande, con *Jugar*, favorito, carpeta y más opciones.
+- **Doble clic**, **Intro** o el botón ▶ que sale al pasar el ratón: jugar. Al jugar la ventana se minimiza (*Ajustes → Minimizar al jugar*).
+- **Flechas** para moverte por las portadas; **escribe** en cualquier sitio para buscar; **F5** vuelve a buscar juegos.
+- **Barra lateral**: Todos, Recientes, Favoritos y cada plataforma. *Ocultos* aparece si ocultas alguno.
+- **Ordenar** (botón junto al buscador): últimos jugados, nombre o tiempo jugado.
+- **Clic derecho** en un juego: jugar, favorito, cambiar el nombre, la portada o el ejecutable, abrir su carpeta, ocultarlo, poner a cero el tiempo.
+
+**Tiempo jugado**: cada 5 segundos mira qué programas abiertos están en la carpeta de cada juego. Solo cuenta mientras la app Juegos está abierta (minimizada vale).
+
+Ajustes y datos (favoritos, tiempo, nombres…) en `%APPDATA%\Juegos\config.json`.
+
+## Código
+
+- `src\App.cs`: arranque y una sola instancia.
+- `src\Library.cs`: buscar juegos (Epic, Steam, GOG, PS4, programas instalados, carpetas), portadas, abrir juegos y tiempo jugado.
+- `src\JuegosWindow.cs`: la ventana.
+- `src\Consola.cs`: el modo consola. `src\Windows.cs`: el arranque con Windows. `src\Vuelta.cs`: volver al cerrar un juego. `src\Mando.cs`: los mandos (XInput y PlayStation). `src\MonitorLink.cs`: la conexión con Monitor.
+- `src\FolderPicker.cs`: el selector de carpetas de Windows.
+- `setup\JuegosSetup.cs`: el instalador.
+
+Para revisar el diseño: `Juegos.exe --shot captura.png [nombre de un juego]` guarda una imagen de la ventana y se cierra.
+Con `--shot captura.png --consola "Next,Right,Perf"`, la del modo consola tras esos pasos. `--demo` al final usa juegos inventados.
+
+## Compilar
+
+```powershell
+.\build.ps1
+```
+
+Solo hace falta Windows 10/11 (.NET Framework 4.8 viene de serie). La primera vez descarga el
+compilador oficial de C# (Roslyn) de NuGet en `.tools\`. Genera `dist\Juegos.exe` y su instalador
+`dist\JuegosSetup.exe`. `Shared\` es el código común de mis apps de Windows (interop con Win32, tema
+oscuro, diálogos e instalador); cada app lleva su propia copia para compilarse sola.
+
+Forma parte de mis apps (Calendario, Recordatorios, Notas, Dock, Reloj y Juegos):
+cada una es independiente, pero todas comparten estilo e iconos.
+
+## Licencia
+
+[MIT](LICENSE)
