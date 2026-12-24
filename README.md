@@ -12,7 +12,7 @@ Tu biblioteca de juegos en una ventana, con el mismo estilo oscuro que el resto 
 
 ## Instalar
 
-Ejecuta `JuegosSetup.exe` (no pide permisos de administrador). Instala la app en `%LOCALAPPDATA%\Programs\Juegos` y la añade al menú Inicio (y, si quieres, al escritorio). `Juegos.exe` también funciona suelto.
+**[Descarga JuegosSetup.exe](https://github.com/danieldiaz06/juegos/releases/latest/download/JuegosSetup.exe)** y ábrelo (no pide permisos de administrador). Como no está firmado, Windows puede avisar: *Más información → Ejecutar de todas formas*. Instala la app en `%LOCALAPPDATA%\Programs\Juegos` y la añade al menú Inicio (y, si quieres, al escritorio). `Juegos.exe` también funciona suelto.
 
 ## Qué juegos encuentra
 

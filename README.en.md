@@ -27,7 +27,7 @@
 
 ## Install
 
-Run `JuegosSetup.exe` (no admin rights). It installs to `%LOCALAPPDATA%\Programs\Juegos`.
+**[Download JuegosSetup.exe](https://github.com/danieldiaz06/juegos/releases/latest/download/JuegosSetup.exe)** and open it (no admin rights). It is not signed, so Windows may warn you: *More info → Run anyway*. It installs to `%LOCALAPPDATA%\Programs\Juegos`.
 `Juegos.exe` also runs on its own. Uninstall from *Settings → Apps*.
 
 ## Build
