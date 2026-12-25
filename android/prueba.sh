@@ -25,7 +25,7 @@ adb exec-out screencap -p > capturas/juegos-opciones.png
 adb shell input keyevent BACK; sleep 1
 adb shell input keyevent BUTTON_R1; sleep 1
 adb exec-out screencap -p > capturas/juegos-favoritos.png
-adb shell cat $D/juegos.xml | grep -q favoritos
+adb shell cat $D/juegos.xml | grep -A1 favoritos
 adb shell input keyevent BUTTON_A; sleep 4
 # Se ha abierto el elegido.
 ! adb shell dumpsys activity activities | grep ResumedActivity | grep -q $P

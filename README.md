@@ -2,7 +2,7 @@
 
 <h1 align="center">Juegos</h1>
 
-<p align="center">Todos los juegos del PC en una biblioteca: Epic, Steam, GOG, sueltos y PS4.</p>
+<p align="center">Todos los juegos del PC en una biblioteca: Epic, Steam, GOG, sueltos y PS4. Para Windows, Linux y Android.</p>
 
 <p align="center"><a href="README.en.md">Read in English</a></p>
 
@@ -10,9 +10,13 @@
 
 Tu biblioteca de juegos en una ventana, con el mismo estilo oscuro que el resto de mis apps: todos los juegos del PC juntos, con sus portadas, para abrirlos desde un solo sitio.
 
-## Instalar
+## Instalar en Windows
 
 **[Descarga JuegosSetup.exe](https://github.com/danieldiaz06/juegos/releases/latest/download/JuegosSetup.exe)** y ábrelo (no pide permisos de administrador). Como no está firmado, Windows puede avisar: *Más información → Ejecutar de todas formas*. Instala la app en `%LOCALAPPDATA%\Programs\Juegos` y la añade al menú Inicio (y, si quieres, al escritorio). `Juegos.exe` también funciona suelto.
+
+Se actualiza sola: al salir de la app se instala la versión nueva, si la hay, sin cambiar tus ajustes.
+
+Lo que sigue describe la versión de **Windows**. Las de [Linux](#linux) y [Android](#android) son más sencillas.
 
 ## Qué juegos encuentra
 
@@ -80,7 +84,51 @@ plano, enseña las temperaturas y el uso, y deja elegir qué datos salen sobre e
 
 Ajustes y datos (favoritos, tiempo, nombres…) en `%APPDATA%\Juegos\config.json`.
 
+## Linux
+
+![Juegos en Linux](docs/screenshots/linux.png)
+
+**[Descarga Juegos-x86_64](https://github.com/danieldiaz06/juegos/releases/latest/download/Juegos-x86_64)** e instálalo; después sale en el menú de apps:
+
+```bash
+chmod +x Juegos-x86_64 && ./Juegos-x86_64 instalar
+```
+
+La biblioteca en modo consola, a pantalla completa o en una ventana (F11), con los mismos botones de mando y teclas que en
+Windows. También con el ratón: un clic elige, otro juega y el derecho abre las opciones.
+
+| De dónde | Cómo se abren |
+|---|---|
+| **Steam** (también Flatpak y Snap) | Con Steam |
+| **Epic y GOG**, instalados con [Heroic](https://heroicgameslauncher.com) | Con Heroic |
+| **Lutris** | Con Lutris |
+| Los del menú de apps en la categoría Juegos | Directamente |
+
+- Portadas: las que guarda Steam o Lutris y, si faltan, las de la tienda de Steam o de Epic y GOG. Se pueden desactivar en *Menú*.
+- Favoritos, ocultos, tiempo jugado (mientras Juegos está abierta), buscar escribiendo, suspender y apagar.
+- `juegos lista` escribe en el terminal lo que encuentra y `juegos desinstalar` la quita. Los datos están en `~/.config/juegos`.
+
+No tiene PS4, añadir juegos a mano, elegir portadas ni el panel de rendimiento. Necesita glibc 2.35 o posterior (Ubuntu
+22.04, Debian 12, Fedora 36, Arch…) y `curl` para las portadas y las actualizaciones. Está probada con bibliotecas inventadas en una
+pantalla virtual; con un mando y con juegos de verdad, todavía no.
+
+## Android
+
+![Juegos en Android](docs/screenshots/android.jpg)
+
+**[Descarga Juegos.apk](https://github.com/danieldiaz06/juegos/releases/latest/download/Juegos.apk)** (Android 8 o posterior) y ábrelo.
+
+- Salen los juegos instalados, los últimos que has abierto desde aquí primero. Con **+** añades emuladores u otras apps.
+- **Mantener pulsado**: favorito, quitar de la biblioteca o ver su información.
+- Con mando: cruceta para moverse, A jugar, Y favorito, Menú opciones y LB / RB para cambiar de sección.
+
+La primera actualización pide permiso; desde Android 12 las siguientes se instalan solas. No cuenta el tiempo jugado, porque
+Android lo guarda aparte y habría que darle acceso al uso de todas las apps.
+
 ## Código
+
+La versión de Linux (Rust) está en [`linux/`](linux) y la de Android (Kotlin, sin librerías) en [`android/`](android). La de
+Windows:
 
 - `src\App.cs`: arranque y una sola instancia.
 - `src\Library.cs`: buscar juegos (Epic, Steam, GOG, PS4, programas instalados, carpetas), portadas, abrir juegos y tiempo jugado.

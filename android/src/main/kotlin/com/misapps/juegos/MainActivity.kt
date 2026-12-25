@@ -141,8 +141,11 @@ class MainActivity : Activity() {
             })
         }
         elegir(lista.find { it.paquete == antes } ?: lista.firstOrNull())
-        // Con un mando hay que empezar en algún sitio; con el dedo el foco no se ve.
-        elegido?.let { rejilla.findViewWithTag<View>(it.paquete)?.requestFocus() }
+        // Con un mando se empieza por él, aunque antes se haya tocado la pantalla.
+        elegido?.let { rejilla.findViewWithTag<View>(it.paquete) }?.run {
+            isFocusedByDefault = true
+            requestFocus()
+        }
     }
 
     private fun tarjeta(j: Juego) = LinearLayout(this).apply {
@@ -161,6 +164,8 @@ class MainActivity : Activity() {
         })
         contentDescription = j.nombre
         isFocusable = true
+        // El borde blanco ya dice cuál es.
+        defaultFocusHighlightEnabled = false
         setOnFocusChangeListener { v, foco ->
             fondo.setStroke(if (foco) dp(3) else 0, Color.WHITE)
             v.animate().scaleX(if (foco) 1.05f else 1f).scaleY(if (foco) 1.05f else 1f).setDuration(110)
