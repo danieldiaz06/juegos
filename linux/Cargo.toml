@@ -1,0 +1,20 @@
+[package]
+name = "juegos"
+version = "1.0.0"
+edition = "2024"
+description = "Todos los juegos del equipo en una biblioteca, también con mando"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "x11", "wayland"] }
+gilrs = "0.11"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

@@ -51,7 +51,11 @@ namespace MacWin.Juegos
                 e.Handled = true;
                 if (ShotMode) app.Shutdown(1);
             };
-            return app.Run();
+            if (ShotMode) return app.Run();
+            Actualizador.Start("danieldiaz06/juegos", "Juegos", whenIdle: false);
+            int code = app.Run();
+            Actualizador.OnExit();
+            return code;
         }
     }
 }
