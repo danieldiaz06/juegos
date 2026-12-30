@@ -21,7 +21,8 @@
 - **Console mode**: full screen, for a controller (Xbox or PlayStation), keyboard or mouse. F11 switches
   between console and desktop. When a game closes, the app comes back to the front.
 - **Performance panel** in console mode with temperatures and usage, if my
-  [Monitor](https://github.com/danieldiaz06/monitor) app is installed. It also controls Monitor's in-game overlay.
+  [Monitor](https://github.com/danieldiaz06/monitor) app is installed. It also controls Monitor's in-game overlay,
+  which only shows over the game in front. Closing Juegos also closes the Monitor it opened.
 
 ![Console mode](docs/screenshots/console.png)
 

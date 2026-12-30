@@ -25,9 +25,10 @@ namespace MacWin.Juegos
 
         async void FollowGame()
         {
-            if (checking) return;
             var front = Native.GetForegroundWindow();
             var g = front == Hwnd ? null : Runner.GameOf(front, games, settings);
+            MonitorLink.MarkGame(Hwnd, g == null ? IntPtr.Zero : front);
+            if (checking) return;
             if (g != null) { seenGame = g; seenWindow = front; closedAt = DateTime.MaxValue; return; }
             if (seenGame == null || (Native.IsWindow(seenWindow) && Native.IsWindowVisible(seenWindow))) { closedAt = DateTime.MaxValue; return; }
 

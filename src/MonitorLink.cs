@@ -175,6 +175,10 @@ namespace MacWin.Juegos
             if (on) SetProp(hwnd, "MonitorIntegrado", new IntPtr(all ? 2 : 1)); else RemoveProp(hwnd, "MonitorIntegrado");
         }
 
+        /// <summary>Tells Monitor which window is the game in front (zero: none), the only one its panel goes over.
+        /// The property also tells it that this app is open: when it goes away, the Monitor opened from here closes.</summary>
+        public static void MarkGame(IntPtr hwnd, IntPtr game) => SetProp(hwnd, "MonitorJuego", game == IntPtr.Zero ? new IntPtr(1) : game);
+
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool SetProp(IntPtr h, string name, IntPtr v);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr RemoveProp(IntPtr h, string name);
     }

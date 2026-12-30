@@ -115,6 +115,7 @@ namespace MacWin.Juegos
                 if (msg == 0x007E /*WM_DISPLAYCHANGE*/ && console) Dispatcher.BeginInvoke(new Action(FitScreen));
                 return IntPtr.Zero;
             });
+            if (!App.ShotMode) MonitorLink.MarkGame(Hwnd, IntPtr.Zero);
             mando = new Mando(() => IsActive);
             mando.Pressed += c => { HideMouse(); if (!padHints) { padHints = true; Hints(); } Do(c); };
             mando.Changed += () => { padHints = mando.Connected; Hints(); };

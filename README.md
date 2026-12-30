@@ -69,7 +69,8 @@ dejaste: **F11** cambia entre consola y escritorio.
 - Añadir juegos, carpetas y portadas se hace en el modo escritorio.
 
 **Rendimiento.** Si está instalado [Monitor](https://github.com/danieldiaz06/monitor), la consola lo abre en segundo
-plano, enseña las temperaturas y el uso, y deja elegir qué datos salen sobre el juego, dónde y con qué tamaño.
+plano, enseña las temperaturas y el uso, y deja elegir qué datos salen sobre el juego, dónde y con qué tamaño. El panel
+solo sale sobre el juego que esté delante, y al cerrar Juegos se cierra también el Monitor que haya abierto.
 
 ## Uso en el escritorio
 
