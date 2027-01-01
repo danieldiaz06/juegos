@@ -2,7 +2,7 @@
 
 <h1 align="center">Juegos</h1>
 
-<p align="center">Every game on the PC in one library: Epic, Steam, GOG, standalone games and PS4. For Windows, Linux and Android.</p>
+<p align="center">Every game on the PC in one library: Epic, Steam, GOG, standalone games and PS4. For Windows and Linux.</p>
 
 <p align="center"><a href="README.md">Leer en español</a></p>
 
@@ -44,14 +44,6 @@ Games category of the app menu. Covers, favorites, hidden games, play time and s
 covers or performance panel. Requires glibc 2.35 or later, and `curl` for covers and updates. Tested with made-up libraries on
 a virtual display, not yet with a controller or real games.
 
-## Android
-
-![Juegos on Android](docs/screenshots/android.jpg)
-
-**[Download Juegos.apk](https://github.com/danieldiaz06/juegos/releases/latest/download/Juegos.apk)** (Android 8 or later). Installed games, most recently opened first; **+** adds emulators or
-other apps. Long-press for options. Works with a controller. The first update asks for permission; from Android 12 on, later
-ones install themselves. It does not track play time.
-
 ## Build
 
 ```powershell
@@ -60,7 +52,7 @@ ones install themselves. It does not track play time.
 
 That builds the Windows version (.NET Framework 4.8 ships with Windows 10/11). The first run downloads the official C#
 compiler (Roslyn) from NuGet into `.tools\`. Output: `dist\Juegos.exe` and `dist\JuegosSetup.exe`.
-For the others: `cargo build --release` in `linux` and `gradle assembleRelease` in `android`.
+For Linux: `cargo build --release` in `linux`.
 
 Part of my app family (Calendario, Recordatorios, Notas, Dock, Reloj, Juegos):
 each one is independent, all share the same style and icons. Full documentation (in Spanish):
